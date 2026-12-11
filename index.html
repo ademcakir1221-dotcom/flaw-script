@@ -404,6 +404,8 @@ h1,h2,h3,p,dl,dd,dt,figure,table{margin:0}
   .bb{display:flex;inset:auto 24px 24px auto;width:auto;gap:18px;padding:8px 8px 8px 22px;border:1px solid var(--ln);border-radius:99px;transform:translateY(160%)}
 }
 .bb.on.hide,.bb.hide{transform:translateY(160%)}
+/* fiyat: flawwears.com'daki ürün kartından gelir; indirimde eski fiyat çizili */
+.fy s{opacity:.6;margin-right:.35em;font-weight:400;text-decoration-thickness:1px}
 /* satın alma satırı: küçük, tek sıra, sade */
 .byr{gap:16px clamp(18px,3vw,56px);padding:clamp(18px,2vw,30px) var(--pad);grid-template-columns:minmax(0,1fr)}
 .ors{gap:10px}
@@ -474,7 +476,7 @@ h1,h2,h3,p,dl,dd,dt,figure,table{margin:0}
   <div class="hc">
     <p class="ey">FLAW WEAR</p>
     <h1 class="hx"><span class="g">SCRIPT</span><br>AYARLANABİLİR BAGGY EŞOFMAN ALTI</h1>
-    <p class="pz"><span>Siyah · Gri melanj · Lacivert</span><b>₺1.499,00</b></p>
+    <p class="pz"><span>Siyah · Gri melanj · Lacivert</span><b class="fy">₺1.499,00</b></p>
     <a class="cta" href="#satin">ŞİMDİ SATIN AL</a>
   </div>
   <button class="vbtn" aria-label="Videoyu durdur veya oynat"><svg class="ps" viewBox="0 0 16 16"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg><svg class="pl" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button>
@@ -496,7 +498,7 @@ h1,h2,h3,p,dl,dd,dt,figure,table{margin:0}
 </ul>
 <div class="byr">
   <div class="byc">
-    <p class="byk">RENK SEÇ · <b>₺1.499,00</b></p>
+    <p class="byk">RENK SEÇ · <b class="fy">₺1.499,00</b></p>
     <div class="bycs">
 <a class="cta byb" href="https://www.flawwears.com/script-ayarlanabilir-siyah-baggy-esofman-alti" target="_top" rel="noopener" style="--c:#17171a"><i></i>SİYAH</a>
 <a class="cta byb" href="https://www.flawwears.com/script-ayarlanabilir-gri-melanj-baggy-esofman-alti" target="_top" rel="noopener" style="--c:#a4a5a7"><i></i>GRİ MELANJ</a>
@@ -558,7 +560,7 @@ h1,h2,h3,p,dl,dd,dt,figure,table{margin:0}
       <img class="mpg" src="img/gloss3d.webp" width="940" height="1238" alt="">
     </div>
   </div>
-  <div class="enb"><a class="cta" href="#satin">SATIN AL&nbsp;·&nbsp;₺1.499,00</a></div>
+  <div class="enb"><a class="cta" href="#satin">SATIN AL&nbsp;·&nbsp;<span class="fy">₺1.499,00</span></a></div>
   <div class="ft">
     <a href="https://www.flawwears.com/" target="_top" rel="noopener" aria-label="FLAW WEAR anasayfa"><img src="img/flaw-logo.png" width="631" height="295" alt="FLAW" loading="lazy"></a>
     <a href="https://www.flawwears.com/erkek-esofman" target="_top" rel="noopener">flawwears.com · Eşofman</a>
@@ -568,7 +570,7 @@ h1,h2,h3,p,dl,dd,dt,figure,table{margin:0}
 </main>
 
 <div class="bb" id="bb">
-  <p><b>SCRIPT</b>₺1.499,00</p>
+  <p><b>SCRIPT</b><span class="fy">₺1.499,00</span></p>
   <a class="cta" href="#satin">SATIN AL</a>
 </div>
 
@@ -791,6 +793,21 @@ sc();
 })();
 window.__flaw={route:route,here:here,loops:loops,calm:calm};
 d.dispatchEvent(new Event("flaw:ready"));
+})();
+</script>
+<script>
+/* fiyat: sayfa flawwears.com/script içinde açıldığında Ticimax ürün kartındaki güncel fiyatı (indirim dahil) alır */
+(function(){
+  var F=null,flow=document.getElementById("flow");
+  function esc(x){return String(x).replace(/[<>&"]/g,"")}
+  function ap(){if(!F)return;[].forEach.call(document.querySelectorAll(".fy"),function(e){if(e.getAttribute("data-v")!==F){e.innerHTML=F;e.setAttribute("data-v",F)}})}
+  addEventListener("message",function(e){
+    if(!/^https:\/\/(www\.)?flawwears\.com$/.test(e.origin))return;
+    var d=e.data;if(!d||d.t!=="flaw-fiyat"||!d.f)return;
+    F=d.l&&d.l!==d.f?"<s>"+esc(d.l)+"</s>"+esc(d.f):esc(d.f);ap();
+  });
+  if(window.MutationObserver&&flow)new MutationObserver(ap).observe(flow,{childList:true});
+  try{if(parent!==window)parent.postMessage({t:"flaw-fiyat-iste"},"*")}catch(x){}
 })();
 </script>
 <script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
